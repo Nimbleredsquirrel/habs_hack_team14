@@ -34,7 +34,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Analysis plan. The archived EEG-eye specification and mathematical working protocol (Team 14, 2026a,b) motivated residual targets and same-clip re-pairing. They are dated working documents, not a registered preregistration. The implemented cardiorespiratory contract was saved before fitting the primary models. Valence prediction, unseen-theme evaluation and full simulation-based type-I-error checks were not executed. The complementary training-label controls differ from the protocol's pairing permutations."
+      "text": "Analysis plan. The archived EEG-eye specification and mathematical working protocol (Team 14, 2026b,a) motivated residual targets and same-clip re-pairing. They are dated working documents, not a registered preregistration. The implemented cardiorespiratory contract was saved before fitting the primary models. Valence prediction, unseen-theme evaluation and full simulation-based type-I-error checks were not executed. The complementary training-label controls differ from the protocol's pairing permutations."
     },
     {
       "type": "paragraph",
@@ -58,7 +58,7 @@
     },
     {
       "type": "paragraph",
-      "text": "2.6 Exploratory coupling (no ratings). In cohort 1, day 1, 24 viewers were screened and 23 had EEG/cardiac coverage: groups of 12 and 11, each split into two held-out-viewer folds. The paper uses EEG_heart_only; the historical eye/respiration complete-case mask retains 22 and is kept separately. A ridge-regularised CCA relates 24 EEG log powers to HR (60/median complete RR in seconds 1-9). The pairing gap compares correct-viewer correlation with expected different-viewer correlation for the same clip/protocol. On clips shared by all test viewers (30-48 viewer-clip pairs), the exact signed-correlation test enumerates whole-viewer assignments (120 or 720), conditional on exchangeability within protocol. Holm adjustment covers four folds; no independence or causal claim is made. Separately, the main 714-trial analysis fits one EEG-body CCA component on training participants and compares held-out matched pairs with 500 same-clip re-pairings, descriptively."
+      "text": "2.6 Exploratory coupling (no ratings). In cohort 1, day 1, 24 viewers were screened and 23 had EEG/cardiac coverage: groups of 12 and 11, each split into two held-out-viewer folds. The analysis uses the EEG-heart complete-case set; the historical eye/respiration complete-case mask retains 22 and is kept separately. A ridge-regularised CCA relates 24 EEG log powers to HR (60/median complete RR in seconds 1-9). The pairing gap compares correct-viewer correlation with expected different-viewer correlation for the same clip/protocol. On clips shared by all test viewers (30-48 viewer-clip pairs), the exact signed-correlation test enumerates whole-viewer assignments (120 or 720), conditional on exchangeability within protocol. Holm adjustment covers four folds; no independence or causal claim is made. Separately, the main 714-trial analysis fits one EEG-body CCA component on training participants and compares held-out matched pairs with 500 same-clip re-pairings, descriptively."
     },
     {
       "type": "heading",
@@ -66,7 +66,7 @@
     },
     {
       "type": "paragraph",
-      "text": "No gain over the clip mean. The primary within-person baseline MAE was 1.329. The twelve model gains ranged from -0.001 to -0.023; all conditional 95% intervals included zero and the largest upper bound was 0.0104, under 1% of baseline error (Figure 2A). Gains were -0.002 for shared CCA and -0.008 for concatenation. Positive gain would indicate improvement."
+      "text": "No gain over the clip mean. The primary within-person baseline MAE was 1.329. The twelve model gains ranged from -0.001 to -0.023; all conditional 95% intervals included zero and the largest conditional upper bound was 0.0104, under 1% of baseline error (Figure 2A). Gains were -0.002 for shared CCA and -0.008 for concatenation. Positive gain would indicate improvement."
     },
     {
       "type": "paragraph",
@@ -121,7 +121,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Limitations. The main prediction analysis uses one cohort, 57 viewers and internal CV. Features are short-window summaries, and models are linear. Conditional bootstrap intervals omit refitting uncertainty. The complementary controls were added after seeing primary results, use 100 draws and retain validation/test labels; the smallest tail fraction is 1/101. Only arousal prediction was evaluated; descriptive variance components also include valence. Neither unseen-theme prediction nor full simulation-based error-rate validation was performed."
+      "text": "Limitations. The main prediction analysis uses one cohort, 57 viewers and internal CV. Features are short-window summaries, and models are linear. Conditional bootstrap intervals omit refitting uncertainty. The complementary controls were added after seeing primary results, use 100 draws and retain validation/test labels; the smallest tail fraction is 1/101. Only arousal prediction was evaluated. Descriptive valence variance components are reported only in results/rating_variance_components.csv. Neither unseen-theme prediction nor full simulation-based error-rate validation was performed."
     },
     {
       "type": "paragraph",

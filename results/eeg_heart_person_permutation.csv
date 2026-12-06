@@ -1,0 +1,13 @@
+analysis,fold,input_rows,panel_rows,status,assignments,draws,method,common_panel_r,p_greater,exceedances
+pilot_original_mask,1,209,42,ok,720,720,exact,0.3624,0.13472222222222222,97
+pilot_original_mask,2,207,30,ok,720,720,exact,0.020191,0.4930555555555556,355
+pilot_remove_eye_filter_only,1,209,42,ok,720,720,exact,0.3624,0.13472222222222222,97
+pilot_remove_eye_filter_only,2,207,30,ok,720,720,exact,0.020191,0.4930555555555556,355
+pilot_EEG_heart_only,1,209,42,ok,720,720,exact,0.3624,0.13472222222222222,97
+pilot_EEG_heart_only,2,207,30,ok,720,720,exact,0.020191,0.4930555555555556,355
+second_original_mask,1,178,40,ok,120,120,exact,0.373551,0.25,30
+second_original_mask,2,171,40,ok,120,120,exact,0.690009,0.025,3
+second_remove_eye_filter_only,1,214,48,ok,720,720,exact,0.379601,0.18194444444444444,131
+second_remove_eye_filter_only,2,171,40,ok,120,120,exact,0.704286,0.025,3
+second_EEG_heart_only,1,214,48,ok,720,720,exact,0.379601,0.18194444444444444,131
+second_EEG_heart_only,2,171,40,ok,120,120,exact,0.704286,0.025,3

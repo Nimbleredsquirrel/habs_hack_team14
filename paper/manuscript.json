@@ -1,0 +1,152 @@
+{
+  "title": "Do heart and breathing signals add to EEG when predicting personal arousal responses to videos? A controlled negative result",
+  "authors": "Arina Zamyshevskaya, Sara Imani, Jihane Nhari, Melissa Abider",
+  "affiliation": "Team 14 (Multimodal AI), HABS × Université Paris-Saclay Neuro-AI Hackathon 2026",
+  "review_date": "2026-12-06",
+  "items": [
+    {
+      "type": "paragraph",
+      "text": "Abstract. Physiological emotion models can recognise the video rather than the viewer's response. Using HABS cohort 2 (714 trials, 57 participants, 32 clips), we tested whether EEG, heart and breathing features predict a viewer's arousal deviation from the training-viewer clip mean. A primary analysis specified before fitting compared twelve ridge and CCA models using participant-held-out nested validation and conditional participant-by-clip bootstrap intervals. A later analysis added EEG-only ridge and 100 shuffled-training-label controls per feature set. No primary within-person MAE gain was demonstrated: all conditional 95% intervals included zero, with upper bounds no larger than 0.0104 rating points. The complementary models did not exceed their training-label controls (minimum upper-tail fraction 0.366). These controls are exploratory, not exact permutation tests. Unseen-clip within-person evaluation also showed no demonstrated gain. Exploratory EEG-heart results varied by sample and analysis. The negative result applies to these short windows, features and linear models; it does not establish that physiology contains no individual arousal information."
+    },
+    {
+      "type": "heading",
+      "text": "1. Introduction"
+    },
+    {
+      "type": "paragraph",
+      "text": "Decoding emotion from physiological signals during video viewing is a goal of affective neuroscience. Stimulus-defined labels create a confound: recovering video identity can recover the assigned emotion label without identifying a viewer's response. Gerster et al. (2026) reported this problem on FACED; Xu and Plataniotis (2026) examined stimulus memorisation in cross-subject EEG models. Individual-response models therefore need comparison with a training-viewer clip-mean baseline."
+    },
+    {
+      "type": "paragraph",
+      "text": "The HABS dataset makes this question testable because each clip is watched and rated by multiple viewers whose responses can differ. In the early metadata-eligible cohort-2 sample (5,751 trials, 112 participants, 252 clips; one earliest eligible session per participant), a crossed random-intercept REML model attributed 29.9% of arousal variance to video, 7.0% to participant and 63.1% to residual variation. The recovered calculation is reproduced in the repository (Team 14, 2026b). These are not estimates for the final 714-trial, 32-clip sample: its corresponding descriptive shares are 37.9%, 8.0% and 54.1%. Residual variance includes interactions and noise, not just decodable emotion. We therefore ask whether physiology predicts rating deviations beyond a training-viewer clip mean."
+    },
+    {
+      "type": "paragraph",
+      "text": "Heart and breathing respond to emotional films (Kreibig et al., 2007; Gomez et al., 2005), and heart rate covaries with EEG during naturalistic viewing (Madsen & Parra, 2022). Such associations need not support individual-trial prediction. Rattel et al. (2020) reported sex-dependent emotional concordance. In a different video-EEG paradigm, Farkas et al. (2025) found strong stimulus-averaged associations and smaller, but nonzero, trial-level associations."
+    },
+    {
+      "type": "paragraph",
+      "text": "We asked whether heart and breathing, alone or added to EEG, predict personal arousal residuals in unseen participants. We distinguish physiological coupling, predictive usefulness and evidence of incremental benefit."
+    },
+    {
+      "type": "heading",
+      "text": "2. Methods"
+    },
+    {
+      "type": "paragraph",
+      "text": "Analysis plan. The archived EEG-eye specification and mathematical working protocol (Team 14, 2026a,b) motivated residual targets and same-clip re-pairing. They are dated working documents, not a registered preregistration. The implemented cardiorespiratory contract was saved before fitting the primary models. Valence prediction, unseen-theme evaluation and full simulation-based type-I-error checks were not executed. The complementary training-label controls differ from the protocol's pairing permutations."
+    },
+    {
+      "type": "paragraph",
+      "text": "2.1 Data and quality control. Cohort-2 participants rated arousal and valence on 1-9 scales after nominally ten-second clips. We used organisers' PREPROCESSED signals: EEG filtered at 0.5-48 Hz, average-referenced and cleaned by ICA/ICLabel; ECG and respiration notch-filtered at 50 Hz (HABS NeuroAI team, 2026). The channels share the exported ANTNeuro grid; hardware timing was not independently validated. A rule independent of rating values and model performance chose 64 participants (48 initial, 16 predetermined reserve) and 32 clips, two per theme. The reserve was activated by a predefined coverage rule. Of 835 candidate trials, 121 were excluded: ECG peak quality, 75; insufficient valid RR intervals, 15; no pre-onset reference, 13; EEG quality, 3; fewer than eight remaining trials per participant, 15. The final set contained 714 trials and 57 participants. Eye tracking was excluded following pilot timing concerns and the organisers' confirmation of irregular misalignment. Descriptive variance components were fitted separately in each stated sample using REML: rating ~ 1 + (1 | participant) + (1 | video). They did not enter predictors or fold construction."
+    },
+    {
+      "type": "paragraph",
+      "text": "2.2 Target and features. For each clip, repeated trials were averaged within each training viewer, then across training viewers. Subtracting that reference from ratings defines the residual target; predicting zero is the clip-mean baseline. References were recomputed in every inner split and also subtracted from features. Features use seconds 1-9; body references use -5 to 0 s. EEG: Welch spectra (2-s Hann windows, 50% overlap), log10 power in theta 4-8, alpha 8-13, beta 13-30 and gamma 30-45 Hz, over occipital, left/right parietal and central groups (16 features). Heart: NeuroKit2 R-peaks checked against a second detector; mean HR, baseline change, late (6-9 s) minus early (1-4 s) HR and HR slope (four features). Breathing: a 0.05-1 Hz belt signal; log response/reference IQR ratio, log variation-per-second ratio, slope normalised by reference IQR and rising-sample fraction (four features). These are waveform descriptors, not lung volume or reliable eight-second respiratory-rate estimates. ECG-regressed EEG and polarity-invariant breathing are sensitivity variants."
+    },
+    {
+      "type": "paragraph",
+      "text": "2.3 Splits. Five frozen outer participant folds contained 9-13 test participants and 105-162 trials each. Participants never crossed training/test boundaries. Three participant-grouped inner splits selected hyperparameters. These are internal cross-validation partitions, not an external untouched test set."
+    },
+    {
+      "type": "paragraph",
+      "text": "2.4 Primary evaluation. Twelve models were specified: ridge on heart, breathing, both body blocks, EEG-heart, EEG-breathing and all 24 concatenated features; shared CCA followed by ridge; concatenation and CCA with ECG-regressed EEG or polarity-invariant breathing; and eight QC features alone. Shared CCA and concatenation were primary. Scaling and PCA were trained inside each split; ECG and breathing were reduced separately before CCA with EEG. Supervised ridge fitting used equal participant weights and inverse-repeat weights; PCA/CCA used unweighted training trials. Inner validation selected ridge penalties (0.1-1000 for ridge-only models) and CCA dimensions/settings. The primary metric centres observed residuals and predictions within each evaluated participant for scoring only, then averages absolute error within and across participants. Gain is baseline MAE minus model MAE. Conditional 95% intervals use two-way Poisson participant/clip resampling (2,000 draws), holding predictions, video references and scoring centring fixed. The complete fitting pipeline is not bootstrapped. Ten crossed tasks trained on one clip per theme and tested on the other clips in held-out participants. They use raw features/ratings and a training-mean baseline because unseen clips lack training clip means; inner tuning remains participant-grouped within training clips."
+    },
+    {
+      "type": "paragraph",
+      "text": "2.5 Complementary analysis. After the primary results, four feature sets (EEG, heart, heart-breathing, all modalities) were fitted with StandardScaler and unweighted ridge; penalties 0.01-10,000 were chosen by inner raw MAE. Scores are trial-averaged raw MAE, unweighted participant-macro within-person MAE and mean within-person Spearman correlation. Thus raw-MAE weighting differs from the primary analysis. Each of 100 control draws independently shuffles residuals within participants in every inner-training table and the outer-training table, then refits and retunes. Inner-validation and outer-test outcomes stay unchanged. We report (1 + number of control scores at least as large as observed)/(N + 1), labelled p*. This is a conditional training-label comparison, not one coherent full-dataset permutation or an exact permutation-test p-value. Participant training means are preserved. Formal inference requires additional exchangeability assumptions."
+    },
+    {
+      "type": "paragraph",
+      "text": "2.6 Exploratory coupling (no ratings). In cohort 1, day 1, 24 viewers were screened and 23 had EEG/cardiac coverage: groups of 12 and 11, each split into two held-out-viewer folds. The paper uses EEG_heart_only; the historical eye/respiration complete-case mask retains 22 and is kept separately. A ridge-regularised CCA relates 24 EEG log powers to HR (60/median complete RR in seconds 1-9). The pairing gap compares correct-viewer correlation with expected different-viewer correlation for the same clip/protocol. On clips shared by all test viewers (30-48 viewer-clip pairs), the exact signed-correlation test enumerates whole-viewer assignments (120 or 720), conditional on exchangeability within protocol. Holm adjustment covers four folds; no independence or causal claim is made. Separately, the main 714-trial analysis fits one EEG-body CCA component on training participants and compares held-out matched pairs with 500 same-clip re-pairings, descriptively."
+    },
+    {
+      "type": "heading",
+      "text": "3. Results"
+    },
+    {
+      "type": "paragraph",
+      "text": "No gain over the clip mean. The primary within-person baseline MAE was 1.329. The twelve model gains ranged from -0.001 to -0.023; all conditional 95% intervals included zero and the largest upper bound was 0.0104, under 1% of baseline error (Figure 2A). Gains were -0.002 for shared CCA and -0.008 for concatenation. Positive gain would indicate improvement."
+    },
+    {
+      "type": "paragraph",
+      "text": "No demonstrated gain from added body features. In the complementary analysis, EEG-only gains were +0.001 on both error measures; adding body features left errors close to baseline (Table 1). All observed complementary scores lay within their controls' 5th-95th percentile ranges (minimum p* = 0.366). These controls are not paired significance tests of incremental improvement over EEG alone."
+    },
+    {
+      "type": "table_caption",
+      "text": "Table 1. EEG-only reference and added body signals (714 trials, 57 participants). Gain = baseline error minus model error (positive = better); baselines: raw MAE 1.483, within-person MAE 1.329. p*: plus-one upper-tail fraction from 100 shuffled-training-label control runs; exploratory, not an exact permutation p-value. Control rho: mean within-person correlation of those models. Raw MAE is averaged over trials; within-person MAE per participant, then across participants."
+    },
+    {
+      "type": "table"
+    },
+    {
+      "type": "paragraph",
+      "text": "Two error measures. Raw MAE evaluates uncentred residual error, equivalently reconstructed-rating error after adding the training clip mean (baseline 1.483). Within-person MAE removes each participant's average residual level for scoring (baseline 1.329). Heart-only slightly improved raw MAE (+0.005) and worsened within-person MAE (-0.005); both changes fell within the training-label controls. This pattern alone does not identify a physiological mechanism."
+    },
+    {
+      "type": "paragraph",
+      "text": "Unseen clips. When both viewers and clips were held out, within-person gains ranged from -0.020 to +0.014; all conditional intervals included zero (Figure 2B). Because target, features and baseline change between regimes, this is not an isolated test of video identity or video-mean prediction."
+    },
+    {
+      "type": "paragraph",
+      "text": "Sensitivity analyses. ECG projection, polarity-invariant breathing and the subset with a complete pre-onset breath did not reveal predictive gain. QC-only features gave the worst point estimate (-0.023). These controls do not establish that the recordings are artifact-free."
+    },
+    {
+      "type": "paragraph",
+      "text": "Why weak signals can look positive. Mean within-person correlations under the training-label controls were -0.031 for EEG and +0.060 for heart (Figure 3B). The observed heart correlation (+0.058) therefore does not exceed this descriptive reference. Comparison with zero alone would be misleading."
+    },
+    {
+      "type": "paragraph",
+      "text": "Exploratory EEG-heart coupling. Cohort-1 correct-viewer correlations exceeded same-clip controls in all four physiology-only folds, but none survived Holm adjustment (minimum adjusted p = 0.100). After viewer centring, correlations ranged from -0.09 to +0.17. In the main sample, mean matched and re-paired correlations were +0.005 and -0.014. The samples, feature sets and statistics differ; these analyses are not direct replications of each other."
+    },
+    {
+      "type": "heading",
+      "text": "4. Discussion"
+    },
+    {
+      "type": "paragraph",
+      "text": "What our data show. We found no demonstrated prediction gain in this sample and pipeline. The conditional bootstrap upper bounds describe fixed out-of-fold predictions, not an unconditional population limit. This result does not imply that physiology contains no arousal information: other windows, features, nonlinear models or larger samples could behave differently."
+    },
+    {
+      "type": "paragraph",
+      "text": "Why recovery may be difficult. Eight seconds contain about ten heartbeats but a median of only one complete respiratory cycle. In 57% of trials the five-second reference has no complete breath. Residual ratings mix reactions, stable habits and noise. Farkas et al. (2025) found smaller, but nonzero, trial-level EEG-arousal associations in a different paradigm. Video demeaning removes the average stimulus component. In the primary analysis every ridge-only model selected the largest penalty in every fold, shrinking predictions towards constants."
+    },
+    {
+      "type": "paragraph",
+      "text": "Methodological lessons. Coupling and prediction are different outcomes. Raw and within-person error also answer different questions. Feature-specific training-label controls help interpret weak correlations, but need qualification before inferential use. Shared EEG-body structure can reflect stable physiology, electrode contact, movement or cardiac contamination; re-pairing alone cannot establish emotion."
+    },
+    {
+      "type": "paragraph",
+      "text": "EEG-heart interpretation. Cohort-1 pairing differences could reflect stable viewer characteristics or recording effects. Their reduction after viewer centring and the weak main-sample association limit interpretation. We do not claim emotion-specific coupling or identification of stable viewer traits."
+    },
+    {
+      "type": "paragraph",
+      "text": "Limitations. The main prediction analysis uses one cohort, 57 viewers and internal CV. Features are short-window summaries, and models are linear. Conditional bootstrap intervals omit refitting uncertainty. The complementary controls were added after seeing primary results, use 100 draws and retain validation/test labels; the smallest tail fraction is 1/101. Only arousal prediction was evaluated; descriptive variance components also include valence. Neither unseen-theme prediction nor full simulation-based error-rate validation was performed."
+    },
+    {
+      "type": "paragraph",
+      "text": "With four more weeks. Obtain corrected eye data or original clock information before revisiting EEG-eye analysis; test valence; apply the cohort-1 whole-viewer test to the main sample; assess longer or independent resting references; evaluate richer features and nonlinear models in more participants; and investigate the shifted training-label control distributions."
+    },
+    {
+      "type": "paragraph",
+      "text": "Data and code. Main models ran on private, checksummed Kaggle datasets; cohort-1 extraction ran on Colab at the pinned HF revision. The repository includes code, editable paper text and aggregate results. Restricted recordings and per-trial tables are not added. The 6 December review reproduced the descriptive REML fits and both complementary evaluation notebooks, but did not repeat cohort-1 BDF extraction."
+    }
+  ],
+  "references": [
+    "Farkas, A. H., Gehr, M. C., Jia, H., & Sabatinelli, D. (2025). Measuring realistic emotional perception with EEG: A comparison of multimodal videos and naturalistic scenes. Psychophysiology, 62(1), e14765. https://doi.org/10.1111/psyp.14765",
+    "Gerster, M., Sirotina, E., et al. (2026). Stimulus identity rather than emotion drives EEG classification on the FACED dataset. bioRxiv preprint. https://doi.org/10.64898/2026.06.12.731889",
+    "Gomez, P., Zimmermann, P., Guttormsen-Schär, S., & Danuser, B. (2005). Respiratory responses associated with affective processing of film stimuli. Biological Psychology, 68(3), 223-235. https://doi.org/10.1016/j.biopsycho.2004.06.003",
+    "HABS NeuroAI team (2026). A large EEG dataset with ECG, skin conductance, respiration, gaze and pupillometry for emotion decoding. Dataset paper, docs/Dataset_Paper.pdf in https://github.com/HABS-BRAIN/habs-hackathon-template",
+    "Kreibig, S. D., Wilhelm, F. H., Roth, W. T., & Gross, J. J. (2007). Cardiovascular, electrodermal, and respiratory response patterns to fear- and sadness-inducing films. Psychophysiology, 44(5), 787-806. https://doi.org/10.1111/j.1469-8986.2007.00550.x",
+    "Madsen, J., & Parra, L. C. (2022). Cognitive processing of a common stimulus synchronizes brains, hearts, and eyes. PNAS Nexus, 1(1), pgac020. https://doi.org/10.1093/pnasnexus/pgac020",
+    "Rattel, J. A., Mauss, I. B., Liedlgruber, M., & Wilhelm, F. H. (2020). Sex differences in emotional concordance. Biological Psychology, 151, 107845. https://doi.org/10.1016/j.biopsycho.2020.107845",
+    "Team 14 (2026a). Does EEG-eye coupling reflect the video or the person? A literature-grounded, falsifiable methodology for individual emotional-response decoding. Mathematical research protocol. docs/Team14_mathematical_research_protocol.pdf in the team repository.",
+    "Team 14 (2026b). Train and test dataset specification, with the original EEG-eye selection plan archived separately. docs/train_test_dataset_specification.md and docs/archive/train_test_dataset_specification_eye_v1.md in the team repository. Reproduced variance components: scripts/rating_variance_components.py and results/rating_variance_components.csv.",
+    "Xu, H., & Plataniotis, K. N. (2026). How much of cross-subject EEG emotion recognition is stimulus memorization? arXiv preprint arXiv:2610.28422. https://arxiv.org/abs/2610.28422"
+  ],
+  "figure_captions": [
+    "Figure 1. Study design. Dataset and quality control, features, training-viewer clip means, participant-wise splits and the three evaluation regimes. The primary contract was saved before model fitting; the complementary analysis was added after the primary results.",
+    "Figure 2. Primary evaluation. Within-person MAE gain for the twelve specified models (points), with conditional 95% participant-by-clip bootstrap intervals (lines). Positive gain indicates improvement. (A) Held-out participants and familiar clips; shared CCA and concatenation are highlighted. (B) Held-out participants and clips, using raw ratings and a training-mean baseline. Predictions, training video means and scoring centring remain fixed during bootstrap resampling.",
+    "Figure 3. Complementary analysis. Four ridge models compared with 100 independently shuffled-training-label control runs per feature set. Grey bars: 5th-95th percentiles; dark ticks: means; blue dots: observed scores. Labels p* are plus-one upper-tail fractions, not exact permutation-test p-values. Inner-validation and outer-test outcomes were not shuffled. Panels: (A) raw-MAE gain; (B) within-person Spearman rho; (C) within-person MAE gain."
+  ]
+}

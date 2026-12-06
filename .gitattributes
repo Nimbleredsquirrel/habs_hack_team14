@@ -5,3 +5,9 @@
 #
 # It stays in the repository, and `habs run --data ./sample` still uses it.
 sample/ export-ignore
+
+# Keep document/image bytes intact and tabular diffs readable.
+*.pdf binary
+*.png binary
+*.csv text eol=lf
+*.ipynb text eol=lf

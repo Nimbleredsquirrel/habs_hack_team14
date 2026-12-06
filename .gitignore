@@ -3,3 +3,12 @@ out/
 .venv/
 __pycache__/
 *.pyc
+
+# Generated private analysis artifacts.
+.DS_Store
+heart_revision_results/
+cardiorespiratory_dataset/
+multimodal_results/
+cardiorespiratory_source.zip
+sara_714*.csv
+*.parquet

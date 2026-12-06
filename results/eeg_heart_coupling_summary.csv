@@ -1,0 +1,13 @@
+analysis,fold,total,status,eligible,viewers,observed,control,gap,within_viewer
+pilot_original_mask,1,209,ok,196,6,0.267488,-0.061234,0.328722,-0.085134
+pilot_original_mask,2,207,ok,190,6,0.105673,-0.062653,0.168326,0.121298
+pilot_remove_eye_filter_only,1,209,ok,196,6,0.267488,-0.061234,0.328722,-0.085134
+pilot_remove_eye_filter_only,2,207,ok,190,6,0.105673,-0.062653,0.168326,0.121298
+pilot_EEG_heart_only,1,209,ok,196,6,0.267488,-0.061234,0.328722,-0.085134
+pilot_EEG_heart_only,2,207,ok,190,6,0.105673,-0.062653,0.168326,0.121298
+second_original_mask,1,178,ok,156,5,0.344517,-0.119643,0.464161,0.186469
+second_original_mask,2,171,ok,154,5,0.604599,-0.114231,0.718829,0.089062
+second_remove_eye_filter_only,1,214,ok,195,6,0.370559,-0.14285,0.51341,0.167756
+second_remove_eye_filter_only,2,171,ok,154,5,0.632476,-0.121331,0.753807,0.083708
+second_EEG_heart_only,1,214,ok,195,6,0.370559,-0.14285,0.51341,0.167756
+second_EEG_heart_only,2,171,ok,154,5,0.632476,-0.121331,0.753807,0.083708

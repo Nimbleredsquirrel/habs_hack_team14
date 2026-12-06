@@ -1,0 +1,28 @@
+{
+  "review_date": "2026-12-06",
+  "notebooks_03_04": "Executed locally with nbclient in isolated kernels, on existing private Parquet data and saved primary predictions. Fitting/scoring logic preserved; paths, assertions and cache validation improved.",
+  "controls_recomputed": {
+    "eeg_only": 100,
+    "complementary": 400
+  },
+  "supplied_complementary_comparison": {
+    "observed_score_max_difference": 0.0,
+    "tail_fraction_max_difference": 0.0,
+    "control_summary_max_difference": 2e-16
+  },
+  "notebooks_01_02": "Source code checked byte-for-byte against the previously validated builder version 11 and primary pipeline version 2. Not reexecuted during this review.",
+  "notebook_05": "Stored aggregate tables reconciled and exact-test functions checked with synthetic data. Original HF BDF extraction not repeated. The paper and final plot use the 23-viewer EEG_heart_only variant.",
+  "variance": "Original calculation recovered from project history and rerun from pinned HF metadata and ratings. All six sample/target fits converged; final-sample valence required Powell retry.",
+  "pdfs": "Both reviewed visually; paper has five text/reference pages and two figure pages. Historical protocol retains its date and receives an explicitly dated editorial clarification.",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "statsmodels": "0.15.0",
+    "nbformat": "5.11.1",
+    "nbclient": "0.11.0",
+    "reportlab": "4.4.9",
+    "pymupdf": "2.2"
+  }
+}

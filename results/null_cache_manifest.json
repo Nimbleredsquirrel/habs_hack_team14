@@ -1,0 +1,81 @@
+{
+  "config": {
+    "input_sha256": "c10af0081b4df2d848a13bb3b12a56d4ebc4d1250be22430124df51f2b29872f",
+    "alphas": [
+      0.01,
+      0.1,
+      1,
+      10,
+      100,
+      1000,
+      10000
+    ],
+    "feature_sets": {
+      "EEG only": [
+        "eeg_occipital_theta_video_residual",
+        "eeg_occipital_alpha_video_residual",
+        "eeg_occipital_beta_video_residual",
+        "eeg_occipital_gamma_video_residual",
+        "eeg_parietal_left_theta_video_residual",
+        "eeg_parietal_left_alpha_video_residual",
+        "eeg_parietal_left_beta_video_residual",
+        "eeg_parietal_left_gamma_video_residual",
+        "eeg_parietal_right_theta_video_residual",
+        "eeg_parietal_right_alpha_video_residual",
+        "eeg_parietal_right_beta_video_residual",
+        "eeg_parietal_right_gamma_video_residual",
+        "eeg_central_theta_video_residual",
+        "eeg_central_alpha_video_residual",
+        "eeg_central_beta_video_residual",
+        "eeg_central_gamma_video_residual"
+      ],
+      "heart only": [
+        "ecg_hr_mean_bpm_video_residual",
+        "ecg_hr_change_bpm_video_residual",
+        "ecg_hr_late_early_bpm_video_residual",
+        "ecg_hr_slope_bpm_s_video_residual"
+      ],
+      "heart+resp": [
+        "ecg_hr_mean_bpm_video_residual",
+        "ecg_hr_change_bpm_video_residual",
+        "ecg_hr_late_early_bpm_video_residual",
+        "ecg_hr_slope_bpm_s_video_residual",
+        "rsp_log_iqr_ratio_video_residual",
+        "rsp_log_variation_ratio_video_residual",
+        "rsp_normalized_slope_s_video_residual",
+        "rsp_rising_fraction_video_residual"
+      ],
+      "EEG+heart+resp": [
+        "eeg_occipital_theta_video_residual",
+        "eeg_occipital_alpha_video_residual",
+        "eeg_occipital_beta_video_residual",
+        "eeg_occipital_gamma_video_residual",
+        "eeg_parietal_left_theta_video_residual",
+        "eeg_parietal_left_alpha_video_residual",
+        "eeg_parietal_left_beta_video_residual",
+        "eeg_parietal_left_gamma_video_residual",
+        "eeg_parietal_right_theta_video_residual",
+        "eeg_parietal_right_alpha_video_residual",
+        "eeg_parietal_right_beta_video_residual",
+        "eeg_parietal_right_gamma_video_residual",
+        "eeg_central_theta_video_residual",
+        "eeg_central_alpha_video_residual",
+        "eeg_central_beta_video_residual",
+        "eeg_central_gamma_video_residual",
+        "ecg_hr_mean_bpm_video_residual",
+        "ecg_hr_change_bpm_video_residual",
+        "ecg_hr_late_early_bpm_video_residual",
+        "ecg_hr_slope_bpm_s_video_residual",
+        "rsp_log_iqr_ratio_video_residual",
+        "rsp_log_variation_ratio_video_residual",
+        "rsp_normalized_slope_s_video_residual",
+        "rsp_rising_fraction_video_residual"
+      ]
+    },
+    "target": "rating_arousal_residual",
+    "draws": 100,
+    "seed": 0,
+    "algorithm": "independent_training_table_shuffles_v1"
+  },
+  "csv_sha256": "2643dc473c893f6264bc1f1d91c5dc0f15d5fef0355d9ead5c47f1686224dd7e"
+}
